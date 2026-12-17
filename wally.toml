@@ -1,11 +1,11 @@
 [package]
-name = "centau/vide"
-description = "A reactive Luau library for creating UI. "
+name = "etobaza/vide"
+description = "Temporary fork of centau/vide with new type solver fixes."
 license = "MIT"
-version = "0.4.1"
+version = "0.4.2"
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"
-include = ["default.project.json", "LICENSE", "src"]
+include = ["default.project.json", "LICENSE.md", "src"]
 exclude = [
     ".github",
     "docs",
