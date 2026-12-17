@@ -126,9 +126,18 @@ export type Instances = {
 export type function Properties(instance: type?)
     local properties = types.newtable()
 
+    -- signals are tables in luau-lsp and extern types in Studio
+    local function get_connector(signal: type): type?
+        if signal.tag ~= "table" and signal.tag ~= "extern" then return nil end
+        for i, v in signal:properties() do
+            if i:value() == "Connect" then return v.read end
+        end
+        return nil
+    end
+
     while instance do
         for i, v in instance:properties() do
-            local connector = v.read and v.read.tag == "table" and v.read:readproperty(types.singleton("Connect"))
+            local connector = v.read and get_connector(v.read)
             if connector then
                 local params = connector:parameters().head
                 if not params then continue end
